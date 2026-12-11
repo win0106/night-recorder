@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""雲端夜盤記錄器（GitHub Actions 用）：記錄 SOXX、TSM 的美股夜盤報價 → data/night_track_YYYY-MM-DD.csv
+"""雲端夜盤記錄器（GitHub Actions 用）：記錄 SOXX、TSM、NVDA 的美股夜盤報價 → data/night_track_YYYY-MM-DD.csv
 
 為什麼要記：Yahoo 沒有夜盤 K 線，事後補不回來，只能一路存。存下來之後，看盤軟體／圖形程式
 就能畫出「前一日正常盤收盤(0%) → 盤後 → 夜盤開盤 → 夜盤到 13:00」整段走勢。
@@ -38,9 +38,9 @@ TW = timezone(timedelta(hours=8))
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "data")
 HEARTBEAT = os.path.join(DATA_DIR, "heartbeat.json")
-SYMBOLS = ("TSM", "SOXX")
+SYMBOLS = ("TSM", "SOXX", "NVDA")
 TRACK_COLS = ["夜盤開始ts", "代號", "報價ts", "報價時間(台灣)", "夜盤價", "對正常盤收盤%", "正常盤收盤", "盤後收盤價"]
-VERSION = "2026-12-11b"
+VERSION = "2026-12-11c"
 
 HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
 USER_AGENTS = [
@@ -322,7 +322,7 @@ def write_heartbeat(hb):
 
 
 def sample(st, last, hb):
-    """抓一次 TSM、SOXX。回傳新增的記錄列。抓不到 Yahoo 資料算失敗（hb 會記）。"""
+    """抓一次 TSM、SOXX、NVDA。回傳新增的記錄列。抓不到 Yahoo 資料算失敗（hb 會記）。"""
     rows, any_ok = [], False
     for sym in SYMBOLS:
         try:
@@ -421,7 +421,7 @@ def run_test():
             parts.append("%s %s" % (name, "無" if not q else "%.2f（%+.2f%%，%s）" % (q["price"], q["pct"], fmt_ts(q["ts"]))))
         log(sym, "→", "；".join(parts))
     if good == len(SYMBOLS):
-        log("✔ 測試通過：Yahoo 連得到，TSM、SOXX 都抓得到報價。")
+        log("✔ 測試通過：Yahoo 連得到，TSM、SOXX、NVDA 都抓得到報價。")
         return 0
     log("✘ 測試失敗：%d 檔抓不到。" % (len(SYMBOLS) - good))
     return 1
