@@ -7,7 +7,8 @@
 做法（跟山哥電腦上的 night_open.py 的 night_track.csv 欄位一模一樣，兩邊的記錄可以直接合併）：
   * 啟動後一直迴圈，每 ~90 秒抓一次，一直記到台灣時間 13:05 就結束；夜盤還沒開就等，不浪費請求。
   * 報價沒有更新（時間戳相同）就不重複存；抓失敗會重試、連續失敗會放慢，不會讓整個工作掛掉。
-  * 每次檢查（不論價格有沒有變）都更新 data/heartbeat.json，圖形程式靠它知道「雲端有在工作」。
+  * 每次檢查（不論價格有沒有變）都更新 data/heartbeat.json，並在 data/checks_日期.csv 記一筆檢查時間，
+    圖形程式靠它知道「雲端有在工作」，以及哪一段時間是「沒成交」、哪一段是「雲端沒記到」。
   * 每 10 分鐘把 data/ 的變動 commit 回 repo（git push 失敗會重試）。
 夜盤 21:00（美東）開盤＝台灣時間冬令 10:00、夏令 09:00（程式自己算美東日光節約，不用手動改）。
 
@@ -39,7 +40,7 @@ DATA_DIR = os.path.join(HERE, "data")
 HEARTBEAT = os.path.join(DATA_DIR, "heartbeat.json")
 SYMBOLS = ("TSM", "SOXX")
 TRACK_COLS = ["夜盤開始ts", "代號", "報價ts", "報價時間(台灣)", "夜盤價", "對正常盤收盤%", "正常盤收盤", "盤後收盤價"]
-VERSION = "2026-12-11"
+VERSION = "2026-12-11b"
 
 HOSTS = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]
 USER_AGENTS = [
@@ -296,6 +297,22 @@ def append_rows(st, rows):
         w.writerows(rows)
 
 
+def checks_path(st):
+    return os.path.join(DATA_DIR, "checks_%s.csv" % datetime.fromtimestamp(st, TW).strftime("%Y-%m-%d"))
+
+
+def append_check(st, ok):
+    """每次抽樣（不論價格有沒有變）記一筆「幾點檢查過、成功與否」→ 圖形程式靠它分辨
+    「這段時間沒有成交（價格不動）」與「雲端沒在記錄（缺資料）」。"""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    p = checks_path(st)
+    exist = os.path.exists(p) and os.path.getsize(p) > 0
+    with open(p, "a", encoding="utf-8", newline="") as fh:
+        if not exist:
+            fh.write("ts,ok\n")
+        fh.write("%d,%d\n" % (time.time(), 1 if ok else 0))
+
+
 def write_heartbeat(hb):
     os.makedirs(DATA_DIR, exist_ok=True)
     tmp = HEARTBEAT + ".tmp"
@@ -435,10 +452,14 @@ def run(args):
                 log("夜盤時段 %s 開始（台灣時間），已記錄的標的：%s" % (fmt_ts(st), dict(last) or "無"))
             hb["night_start_ts"] = st
             rows = sample(st, last, hb)
+            try:
+                append_check(st, hb["fail_streak"] == 0)
+            except OSError as ex:
+                log("寫檢查紀錄失敗：", ex)
+            dirty = True
             if rows:
                 append_rows(st, rows)
                 hb["rows_saved"] += len(rows)
-                dirty = True
                 for r in rows:
                     log(r[1], "夜盤", r[4], "（對正常盤收盤 %s%%，報價時間 %s）" % (r[5], r[3]))
             hb["status"] = "記錄中" if hb["fail_streak"] == 0 else "Yahoo 連續失敗 %d 次" % hb["fail_streak"]
