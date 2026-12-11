@@ -1,0 +1,61 @@
+name: 夜盤記錄
+
+# 台灣時間 = UTC+8，下面的 cron 都是 UTC。
+# 週一到週五台灣早上 08:30 起，每 30 分鐘一個觸發點。只要有一個準時啟動就夠了；
+# 後面的觸發點會排隊，等前一個跑完（13:05）發現已過記錄時間就直接結束，不會重複記錄。
+# 這樣 GitHub 排程就算晚幾十分鐘、甚至漏掉一兩次，夜盤開盤(台灣 10:00 / 夏令 09:00)前也一定接得上。
+on:
+  schedule:
+    - cron: "30 0 * * 1-5"   # 台灣 08:30
+    - cron: "0 1 * * 1-5"    # 台灣 09:00
+    - cron: "30 1 * * 1-5"   # 台灣 09:30
+    - cron: "0 2 * * 1-5"    # 台灣 10:00
+    - cron: "30 2 * * 1-5"   # 台灣 10:30
+    - cron: "0 3 * * 1-5"    # 台灣 11:00
+    - cron: "30 3 * * 1-5"   # 台灣 11:30
+  workflow_dispatch:          # 手動執行按鈕（Actions 頁面 → Run workflow）
+    inputs:
+      mode:
+        description: "test = 只測試 Yahoo 連不連得到（不寫檔）；record = 正式記錄"
+        type: choice
+        options: [test, record]
+        default: test
+  repository_dispatch:        # 預留：之後可以從你的電腦補一個觸發點
+    types: [night-record]
+
+# 同一時間只允許一個「正式記錄」在跑；測試用另一個群組，不會被正式記錄卡住。
+concurrency:
+  group: night-record-${{ github.event.inputs.mode == 'test' && 'test' || 'main' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      PYTHONUNBUFFERED: "1"
+      IS_TEST: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'test' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安裝套件
+        run: pip install requests
+
+      - name: 測試 Yahoo 連線
+        if: env.IS_TEST == 'true'
+        run: python cloud_recorder.py --test
+
+      - name: 記錄夜盤（到台灣 13:05）
+        if: env.IS_TEST != 'true'
+        run: python cloud_recorder.py --end 13:05 --interval 90
+
+      - name: 收尾保險（把還沒存的記錄 push 回 repo）
+        if: ${{ always() && env.IS_TEST != 'true' }}
+        run: python cloud_recorder.py --flush
