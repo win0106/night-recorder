@@ -1,0 +1,15 @@
+{
+ "version": "2026-12-11c",
+ "run_started_ts": 1797364377,
+ "end_ts": 1797411900,
+ "ok_count": 0,
+ "fail_count": 0,
+ "fail_streak": 0,
+ "last_ok_ts": 0,
+ "rows_saved": 0,
+ "symbols": {},
+ "status": "等待夜盤開盤（美東 21:00）",
+ "night_start_ts": null,
+ "updated_ts": 1797384773,
+ "interval": 90
+}
