@@ -2,36 +2,36 @@
  "version": "2026-12-11c",
  "run_started_ts": 1797458384,
  "end_ts": 1797498300,
- "ok_count": 57,
+ "ok_count": 64,
  "fail_count": 0,
  "fail_streak": 0,
- "last_ok_ts": 1797478022,
- "rows_saved": 164,
+ "last_ok_ts": 1797478672,
+ "rows_saved": 183,
  "symbols": {
   "TSM": {
-   "checked_ts": 1797478021,
-   "quote_ts": 1797477952,
-   "price": 337.02,
-   "pct": 1.086,
+   "checked_ts": 1797478671,
+   "quote_ts": 1797478653,
+   "price": 336.97,
+   "pct": 1.071,
    "note": "ok"
   },
   "SOXX": {
-   "checked_ts": 1797478022,
-   "quote_ts": 1797477980,
-   "price": 138.76,
-   "pct": 1.403,
+   "checked_ts": 1797478671,
+   "quote_ts": 1797478644,
+   "price": 138.57,
+   "pct": 1.264,
    "note": "ok"
   },
   "NVDA": {
-   "checked_ts": 1797478022,
-   "quote_ts": 1797477999,
-   "price": 125.65,
-   "pct": 1.922,
+   "checked_ts": 1797478672,
+   "quote_ts": 1797478651,
+   "price": 125.53,
+   "pct": 1.825,
    "note": "ok"
   }
  },
  "status": "記錄中",
  "night_start_ts": 1797472800,
- "updated_ts": 1797478022,
+ "updated_ts": 1797478672,
  "interval": 90
 }
