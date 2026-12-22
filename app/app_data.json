@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-22 08:45:09+08:00",
- "updated_hm": "12/22 08:45",
+ "updated": "2026-12-22 09:00:09+08:00",
+ "updated_hm": "12/22 09:00",
  "reg_label": "12/21(一)",
- "open_day": "12/22(二)",
+ "open_day": "12/23(三)",
  "sx": {
-  "score": 30,
-  "verdict": "中性"
+  "score": 20,
+  "verdict": "偏空"
  },
  "so": {
-  "score": 40,
-  "verdict": "中性"
+  "score": 20,
+  "verdict": "偏空"
  },
  "action": "不動",
  "hold": "看+3%/15天賣",
  "symbols": {
-  "SOXX": -0.93,
-  "TSM": -0.52,
-  "NQ": -0.11,
-  "NVDA": -0.14
+  "SOXX": -0.98,
+  "TSM": -0.9,
+  "NQ": -0.15,
+  "NVDA": -0.31
  },
  "a1": 0,
  "b_soxx": -4,
- "b_tsm": -2,
+ "b_tsm": -4,
  "cov_soxx": 100,
  "cov_tsm": 100,
- "c1": 0,
+ "c1": -2,
  "up": 0,
- "dn": 2,
+ "dn": 3,
  "e": {
-  "active": true,
-  "pct": -0.2296918767507039,
+  "active": false,
+  "pct": null,
   "vote": 0
  },
  "cloud_ok": true
