@@ -1,15 +1,28 @@
 {
  "version": "2026-12-11c",
- "run_started_ts": 1797869925,
+ "run_started_ts": 1797890371,
  "end_ts": 1797930300,
- "ok_count": 0,
+ "ok_count": 1,
  "fail_count": 0,
  "fail_streak": 0,
- "last_ok_ts": 0,
+ "last_ok_ts": 1797904802,
  "rows_saved": 0,
- "symbols": {},
- "status": "等待夜盤開盤（美東 21:00）",
- "night_start_ts": null,
- "updated_ts": 1797890293,
+ "symbols": {
+  "TSM": {
+   "checked_ts": 1797904801,
+   "note": "夜盤尚無報價"
+  },
+  "SOXX": {
+   "checked_ts": 1797904801,
+   "note": "夜盤尚無報價"
+  },
+  "NVDA": {
+   "checked_ts": 1797904802,
+   "note": "夜盤尚無報價"
+  }
+ },
+ "status": "記錄中",
+ "night_start_ts": 1797904800,
+ "updated_ts": 1797904802,
  "interval": 90
 }
