@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22 13:26:37+08:00",
- "updated_hm": "12/22 13:26",
+ "updated": "2026-12-22 13:30:08+08:00",
+ "updated_hm": "12/22 13:30",
  "reg_label": "12/21(一)",
  "open_day": "12/23(三)",
  "sx": {
@@ -28,8 +28,8 @@
  "up": 0,
  "dn": 4,
  "e": {
-  "active": false,
-  "pct": null,
+  "active": true,
+  "pct": 0.0,
   "vote": 0
  },
  "cloud_ok": true
