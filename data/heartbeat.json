@@ -30,8 +30,8 @@
    "note": "ok"
   }
  },
- "status": "記錄中",
+ "status": "已結束（到達結束時間）",
  "night_start_ts": 1798509600,
- "updated_ts": 1798534737,
+ "updated_ts": 1798535100,
  "interval": 90
 }
